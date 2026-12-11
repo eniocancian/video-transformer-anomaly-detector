@@ -168,8 +168,8 @@ with tab_upload:
                 Path(tmp_path).unlink(missing_ok=True)
 
 with tab_url:
+    st.info("ℹ️ **Nota:** O YouTube pode bloquear downloads (HTTP 403) a partir de servidores em nuvem. Caso ocorra, utilize a aba **Upload de Arquivo** ou um link direto `.mp4`.")
     video_url = st.text_input(
-        st.info("ℹ️ **Nota:** O YouTube pode bloquear downloads (HTTP 403) a partir de servidores em nuvem. Caso ocorra, utilize a aba **Upload de Arquivo** ou um link direto `.mp4`.")
         "Cole o link do vídeo (YouTube, Shorts ou URL direta .mp4)",
         placeholder="https://www.youtube.com/watch?v=...",
     )
