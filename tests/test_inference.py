@@ -1,10 +1,19 @@
-from pathlib import Path
+﻿from pathlib import Path
 import numpy as np
 import pytest
 
 from src.inference import VideoAnomalyDetector
 
+from huggingface_hub import hf_hub_download
+
 MODEL_PATH = Path("models/videomae_anomaly_int8.onnx")
+if not MODEL_PATH.exists():
+    MODEL_PATH = Path(
+        hf_hub_download(
+            repo_id="enio-cancian/videomae-anomaly-int8",
+            filename="videomae_anomaly_int8.onnx",
+        )
+    )
 
 
 def test_model_file_exists():
@@ -24,3 +33,4 @@ def test_detector_loads_and_predicts_dummy_clip():
             assert float(result[1]) >= 0.0
     else:
         assert 0.0 <= float(result) <= 1.0
+
