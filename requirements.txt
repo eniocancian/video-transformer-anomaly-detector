@@ -1,4 +1,7 @@
-
-huggingface_hub
-
+﻿streamlit
+numpy
+pandas
+opencv-python-headless
+onnxruntime
 yt-dlp
+huggingface_hub
