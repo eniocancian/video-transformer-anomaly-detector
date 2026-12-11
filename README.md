@@ -1,5 +1,8 @@
 # 🎥 VideoMAE Anomaly Detector — ONNX INT8 (CPU Inference)
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://video-transformer-anomaly-detector-6uwsqn3ensrxkpi5o77scz.streamlit.app) [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20INT8-yellow)](https://huggingface.co/enio-cancian/videomae-anomaly-int8)
+
+
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-INT8_Quantized-005CED?logo=onnx&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
