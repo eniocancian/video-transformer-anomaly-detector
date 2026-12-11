@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 import yt_dlp
+from huggingface_hub import hf_hub_download
 
 from src.inference import VideoAnomalyDetector
 
@@ -119,11 +120,16 @@ with st.sidebar:
         "- **F1-Score:** ~0.9020"
     )
 
-if not MODEL_PATH.exists():
-    st.error(f"Modelo não encontrado em: `{MODEL_PATH}`")
-    st.stop()
+if MODEL_PATH.exists():
+    resolved_model_path = str(MODEL_PATH)
+else:
+    with st.spinner("Baixando modelo VideoMAE ONNX INT8 do Hugging Face Hub..."):
+        resolved_model_path = hf_hub_download(
+            repo_id="enio-cancian/videomae-anomaly-int8",
+            filename="videomae_anomaly_int8.onnx",
+        )
 
-detector = load_detector(str(MODEL_PATH))
+detector = load_detector(resolved_model_path)
 
 tab_upload, tab_url = st.tabs(["📁 Upload de Arquivo", "🔗 Colar Link (YouTube / URL)"])
 
